@@ -70,3 +70,46 @@ theorem theorem_3_7_as_written_is_false :
   intro h
   exact theorem_3_7_counterexample.2
     (h changedState unchangedState unchangedMtime theorem_3_7_counterexample.1)
+
+/-- A function is a two-sided inverse when both compositions are identities. -/
+def IsTwoSidedInverse {α β : Type} (f : α → β) (g : β → α) : Prop :=
+  (∀ x, g (f x) = x) ∧ (∀ y, f (g y) = y)
+
+/-- A surjective applicator has a unique inverse exactly when it is injective. -/
+theorem theorem_4_4 {α β : Type} (applicator : α → β)
+    (surjective_applicator : Function.Surjective applicator) :
+    (∃ inverse : β → α,
+      IsTwoSidedInverse applicator inverse ∧
+        ∀ other, IsTwoSidedInverse applicator other → other = inverse) ↔
+      Function.Injective applicator := by
+  constructor
+  · rintro ⟨inverse, ⟨left_inverse, _right_inverse⟩, _⟩ x y hxy
+    calc
+      x = inverse (applicator x) := (left_inverse x).symm
+      _ = inverse (applicator y) := congrArg inverse hxy
+      _ = y := left_inverse y
+  · intro injective_applicator
+    classical
+    let inverse : β → α := fun y => Classical.choose (surjective_applicator y)
+    have right_inverse (y : β) : applicator (inverse y) = y :=
+      Classical.choose_spec (surjective_applicator y)
+    have left_inverse (x : α) : inverse (applicator x) = x := by
+      apply injective_applicator
+      rw [right_inverse]
+    refine ⟨inverse, ⟨left_inverse, right_inverse⟩, ?_⟩
+    intro other_inverse other_is_inverse
+    funext y
+    calc
+      other_inverse y = other_inverse (applicator (inverse y)) := by rw [right_inverse]
+      _ = inverse y := other_is_inverse.1 (inverse y)
+
+private def collapseBool : Bool → Unit := fun _ => ()
+
+theorem surjective_does_not_imply_invertible :
+    Function.Surjective collapseBool ∧ ¬ Function.Injective collapseBool := by
+  constructor
+  · intro _
+    exact ⟨false, rfl⟩
+  · intro injective_collapse
+    have false_eq_true : false = true := injective_collapse rfl
+    cases false_eq_true

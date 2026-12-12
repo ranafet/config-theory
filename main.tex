@@ -99,20 +99,22 @@ Comparing the states is specifically useful when it comes to describing the drif
 \section{Guiding: Transitions between states}
 A very fundamental topic of configuration theory is \textit{guiding}, the transitions between states. Guiding is the core principle behind \textit{declaritive configuration systems} like Nix, Ansible or Terraform.
 \definitionbox{4.1}{guiding}{
-    The derivation of a state from another one through functors is called \textit{guiding}.
+    The derivation of a state from another one through a function is called \textit{guiding}.
 }
-\definitionbox{4.2}{guiding functor, $\Phi$}{
-    A functor $\Phi: \mathcal{S}_1\to\mathcal{S}_2$ between two states is called a \textit{guiding functor}.
+\definitionbox{4.2}{guiding function, $\Phi$}{
+    A function $\Phi: \mathcal{S}_1\to\mathcal{S}_2$ between two states is called a \textit{guiding function}.
 }
-In this paper, our main concern about guiding regards guiding between the states $\mathcal{S}$ and $\mathcal{E}$. We give that guiding functor a special name.
+In this paper, our main concern about guiding regards guiding between the states $\mathcal{S}$ and $\mathcal{E}$. We give that guiding function a special name.
 \definitionbox{4.3}{applicator, $\Phi_A$}{
-    The surjective guiding functor $\Phi_A : \mathcal{S} \to \mathcal{E}$ is called an \textit{applicator}.
+    The surjective guiding function $\Phi_A : \mathcal{S} \to \mathcal{E}$ is called an \textit{applicator}.
 }
-\theorembox{4.4}{all applicators are invertible}{
-    For any applicator $\Phi_A$, there exists a unique inverse functor ${\Phi_A}^{-1}$
+\theorembox{4.4}{a surjective applicator is invertible iff it is injective}{
+    An applicator $\Phi_A : \mathcal{S} \to \mathcal{E}$ has a unique two-sided inverse function if and only if $\Phi_A$ is injective.
 }
 \begin{proof}
-    The proof is by LARPing.
+    By Definition 4.3, $\Phi_A$ is surjective. If it has an inverse, then $\Phi_A(s_1)=\Phi_A(s_2)$ implies $s_1=s_2$ by applying the inverse to both sides, so $\Phi_A$ is injective. Conversely, suppose $\Phi_A$ is injective. For each $e\in\mathcal{E}$, surjectivity gives an $s\in\mathcal{S}$ with $\Phi_A(s)=e$. Define $\Phi_A^{-1}(e)=s$. Injectivity ensures this choice is unique. By construction, $\Phi_A^{-1}(\Phi_A(s))=s$ and $\Phi_A(\Phi_A^{-1}(e))=e$, so this is a two-sided inverse. If $\Psi$ is another two-sided inverse, then for every $e\in\mathcal{E}$,
+    $$\Psi(e)=\Psi(\Phi_A(\Phi_A^{-1}(e)))=\Phi_A^{-1}(e),$$
+    hence the inverse is unique.
 \end{proof}
 
 \end{document}
