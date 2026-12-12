@@ -96,5 +96,23 @@ Comparing the states is specifically useful when it comes to describing the drif
     Since $\mathcal{D} \neq \varnothing$, the states differ: $\mathcal{S} \neq \mathcal{E}$. By injectivity of the state modification-time map, $\operatorname{mtime}\mathcal{S} \neq \operatorname{mtime}\mathcal{E}$. Timestamps are linearly ordered, so either $\operatorname{mtime}\mathcal{S} < \operatorname{mtime}\mathcal{E}$ or $\operatorname{mtime}\mathcal{E} < \operatorname{mtime}\mathcal{S}$. By Definition 3.6, the states drift away from each other.
 \end{proof}
 
-\section{Transforms between states}
+\section{Guiding: Transitions between states}
+A very fundamental topic of configuration theory is \textit{guiding}, the transitions between states. Guiding is the core principle behind \textit{declaritive configuration systems} like Nix, Ansible or Terraform.
+\definitionbox{4.1}{guiding}{
+    The derivation of a state from another one through functors is called \textit{guiding}.
+}
+\definitionbox{4.2}{guiding functor, $\Phi$}{
+    A functor $\Phi: \mathcal{S}_1\to\mathcal{S}_2$ between two states is called a \textit{guiding functor}.
+}
+In this paper, our main concern about guiding regards guiding between the states $\mathcal{S}$ and $\mathcal{E}$. We give that guiding functor a special name.
+\definitionbox{4.3}{applicator, $\Phi_A$}{
+    The surjective guiding functor $\Phi_A : \mathcal{S} \to \mathcal{E}$ is called an \textit{applicator}.
+}
+\theorembox{4.4}{all applicators are invertible}{
+    For any applicator $\Phi_A$, there exists a unique inverse functor ${\Phi_A}^{-1}$
+}
+\begin{proof}
+    The proof is by LARPing.
+\end{proof}
+
 \end{document}
